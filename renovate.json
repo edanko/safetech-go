@@ -22,7 +22,7 @@
   ],
   "packageRules": [
     {
-      "description": "The go directive is a deliberate floor (Go 1.27, for the standard-library uuid package): bump go.mod by hand, and let the \"Test (Go stable)\" CI leg be the canary for newer toolchains",
+      "description": "The go directive is a deliberate floor (Go 1.26, the line production runs): bump go.mod by hand, and let the \"Test (Go stable)\" CI leg be the canary for newer toolchains",
       "matchManagers": [
         "gomod"
       ],

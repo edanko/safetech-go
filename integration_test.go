@@ -10,7 +10,8 @@ import (
 	"strings"
 	"testing"
 	"time"
-	"uuid"
+
+	"github.com/google/uuid"
 
 	"github.com/edanko/safetech-go"
 	"github.com/edanko/safetech-go/internal/testutil"
@@ -156,7 +157,7 @@ func TestIntegrationIssueAndRevoke(t *testing.T) {
 		t.Fatalf("CreateCertificate with template %q: %v", template, err)
 	}
 
-	if cert.ID == uuid.Nil() {
+	if cert.ID == uuid.Nil {
 		t.Error("expected a non-nil certificate request id")
 	}
 

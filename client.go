@@ -25,7 +25,8 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"uuid"
+
+	"github.com/google/uuid"
 )
 
 // RevokeReason is an RFC 5280 revocation reason code used by the CA API.
@@ -506,7 +507,7 @@ func (c *Client) RevokeCertificateWithOptions(
 	certificateID uuid.UUID,
 	opts RevokeOptions,
 ) error {
-	if certificateID == uuid.Nil() {
+	if certificateID == uuid.Nil {
 		return errors.New("safetech: certificate id is required")
 	}
 

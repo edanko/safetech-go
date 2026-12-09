@@ -9,7 +9,8 @@ import (
 	"sync"
 	"testing"
 	"time"
-	"uuid"
+
+	"github.com/google/uuid"
 
 	"github.com/edanko/safetech-go/internal/testutil"
 )

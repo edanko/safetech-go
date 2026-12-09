@@ -16,11 +16,11 @@ settings, secrets, the first release and production guidance — is in
 | `security.yml` (Security) | push / PR to `main`, manual | no known vulnerability is reachable (govulncheck); gosec and CodeQL `security-extended` results appear in the Security tab |
 | `release.yml` (Release) | tag `v*` | GoReleaser publishes a GitHub Release with a grouped changelog (no binaries) |
 
-Go version matrix: `1.27` (the module floor) and `stable`, with `fail-fast: false`
+Go version matrix: `1.26` (the module floor) and `stable`, with `fail-fast: false`
 so one toolchain failure cannot hide the other.
 
-Coverage is uploaded as the artifact `coverage-1.27` / `coverage-stable`; there is
-no Codecov upload, so no `CODECOV_TOKEN` secret is needed. The `1.27` leg also
+Coverage is uploaded as the artifact `coverage-1.26` / `coverage-stable`; there is
+no Codecov upload, so no `CODECOV_TOKEN` secret is needed. The `1.26` leg also
 re-runs the library package alone and fails if statement coverage drops below the
 90% floor (`COVERAGE_FLOOR` in `test.yml`).
 
@@ -28,7 +28,7 @@ re-runs the library package alone and fails if statement coverage drops below th
 
 Branch protection on `main` should require exactly these check names:
 
-- `Test (Go 1.27)`
+- `Test (Go 1.26)`
 - `Test (Go stable)`
 - `Lint`
 
@@ -61,7 +61,8 @@ The release procedure itself — merge, tag, push, verify — is in
 
 ## Dependencies
 
-The library has no third-party modules: UUIDs come from the standard-library
-`uuid` package added in Go 1.27, so nothing pins `github.com/google/uuid` any
-more (the stale `go.sum` entry is removed). Renovate therefore manages only
-`gomod` (a no-op today) and `github-actions`.
+The library has exactly one third-party module, `github.com/google/uuid`, which
+stands in for the standard-library `uuid` package that only exists from Go 1.27;
+the module targets Go 1.26 because that is what production runs. Renovate
+manages `gomod` (so the dependency stays pinned and current) and
+`github-actions`.

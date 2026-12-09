@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 )
@@ -306,7 +307,7 @@ func (c *Client) requestToken(ctx context.Context, tokenURL string, form url.Val
 
 // requestTokenOnce performs a single token request.
 func (c *Client) requestTokenOnce(ctx context.Context, tokenURL string, form url.Values) (*tokenResponse, error) {
-	form = form.Clone()
+	form = cloneValues(form)
 
 	if c.cfg.ClientSecret != "" {
 		form.Set("client_secret", c.cfg.ClientSecret)
@@ -347,4 +348,20 @@ func (c *Client) requestTokenOnce(ctx context.Context, tokenURL string, form url
 	}
 
 	return &token, nil
+}
+
+// cloneValues returns a deep copy of values, so the caller's form can be reused
+// across retries. It is what [url.Values.Clone] does on Go 1.27 and newer; this
+// module supports Go 1.26.
+func cloneValues(values url.Values) url.Values {
+	if values == nil {
+		return nil
+	}
+
+	clone := make(url.Values, len(values))
+	for key, value := range values {
+		clone[key] = slices.Clone(value)
+	}
+
+	return clone
 }
