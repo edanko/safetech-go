@@ -12,7 +12,8 @@ import (
 	"sync"
 	"testing"
 	"time"
-	"uuid"
+
+	"github.com/google/uuid"
 
 	"github.com/edanko/safetech-go/internal/testutil"
 )
@@ -417,7 +418,7 @@ func TestRevokeCertificateErrors(t *testing.T) {
 
 		f := newFakeCA(t)
 
-		err := f.newClient(t).RevokeCertificate(t.Context(), uuid.Nil())
+		err := f.newClient(t).RevokeCertificate(t.Context(), uuid.Nil)
 		if err == nil || !strings.Contains(err.Error(), "certificate id is required") {
 			t.Errorf("error = %v, want it to report a missing certificate id", err)
 		}
@@ -1016,7 +1017,7 @@ func TestGetCertificateReflectsServerState(t *testing.T) {
 	}
 
 	// The CA reported no request id, so revocation cannot be derived from it.
-	if cert.ID != uuid.Nil() {
+	if cert.ID != uuid.Nil {
 		t.Errorf("ID = %v, want the nil UUID", cert.ID)
 	}
 }

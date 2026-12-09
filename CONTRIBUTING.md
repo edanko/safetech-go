@@ -5,7 +5,7 @@ environment, the quality gates, and the conventions used here.
 
 ## Prerequisites
 
-- Go 1.27 or newer (`go version`).
+- Go 1.26 or newer (`go version`).
 - `make`.
 - [golangci-lint](https://golangci-lint.run/welcome/install/) for `make lint`,
   which is part of `make check`.

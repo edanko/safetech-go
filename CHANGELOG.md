@@ -8,7 +8,16 @@ and this project adheres to
 
 ## [Unreleased]
 
-Nothing yet. Changes for the next release are added here.
+### Changed
+
+- The module now targets Go 1.26 instead of Go 1.27, matching the toolchain the
+  production installations run. UUIDs come from `github.com/google/uuid` v1.6.0
+  instead of the standard-library `uuid` package added in Go 1.27, and the
+  Go 1.27-only `url.Values.Clone` call is replaced by a local helper.
+- `IssuedCertificate.ID` and the `RevokeCertificate` arguments are now
+  `github.com/google/uuid.UUID`. Callers that imported the Go 1.27
+  standard-library `uuid` package must import `github.com/google/uuid` instead;
+  the API shape (parse, string, nil comparison) is the same.
 
 ## [0.1.0] - 2026-11-18
 

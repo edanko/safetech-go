@@ -47,7 +47,7 @@ runbook around it.
    {
      "required_status_checks": {
        "strict": true,
-       "contexts": ["Test (Go 1.27)", "Test (Go stable)", "Lint"]
+       "contexts": ["Test (Go 1.26)", "Test (Go stable)", "Lint"]
      },
      "enforce_admins": true,
      "required_pull_request_reviews": null,

@@ -32,12 +32,14 @@ Vendor documentation (Russian):
 - Is safe for concurrent use.
 - Exports no interfaces, so a caller declares the narrow interface it needs and
   the package keeps its freedom to add methods.
-- Depends only on the standard library.
+- Has one dependency: `github.com/google/uuid`, pinned and kept current by
+  Renovate.
 
 ## Requirements
 
-- Go 1.27 or newer. The client uses the `uuid` package added to the standard
-  library in Go 1.27, which is why the module has no third-party dependencies.
+- Go 1.26 or newer. The module targets the Go 1.26 line that is deployed in
+  production, so it uses `github.com/google/uuid` rather than the
+  standard-library `uuid` package, which only exists from Go 1.27.
 
 ## Install
 

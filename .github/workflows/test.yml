@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        go-version: ["1.27", "stable"]
+        go-version: ["1.26", "stable"]
 
     steps:
       - name: Checkout
@@ -44,7 +44,7 @@ jobs:
       # The library package must stay well covered; the floor is deliberately
       # below the current level so a genuine refactor is not blocked by noise.
       - name: Check coverage floor
-        if: matrix.go-version == '1.27'
+        if: matrix.go-version == '1.26'
         env:
           COVERAGE_FLOOR: "90"
         run: |

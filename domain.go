@@ -6,7 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"time"
-	"uuid"
+
+	"github.com/google/uuid"
 )
 
 // IssuedCertificate is a certificate issued by the CA.
